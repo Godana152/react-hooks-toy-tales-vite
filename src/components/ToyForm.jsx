@@ -1,15 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 
-function ToyForm() {
+
+function ToyForm({setToys}) {
+  const[name,setName] = useState("")
+  const[image,setImage] = useState("")
+  const[likes,setLikes] = useState(0)
+
+  const newToy ={
+    name,
+    image
+  }
+
+  function handleSubmit(e){
+    e.preventDefault();
+
+    fetch("http://localhost:3001/toys",{
+      method:"POST",
+      headers:{
+        "Content-Type" : "application/json"
+      },
+      body:JSON.stringify(newToy)
+}
+      
+    )
+    .then((r)=>{
+      if(!r.ok){
+        throw new Error("failed to add new toy")
+      }
+      return r.json()
+    })
+    .then((newToy)=>{setToys((prevToys)=>[...prevToys,newToy])}
+      )
+      .catch((err)=>console.log(err))
+      
+  }
+
   return (
     <div className="container">
-      <form className="add-toy-form">
+      <form className="add-toy-form"  onSubmit={handleSubmit}>
         <h3>Create a toy!</h3>
         <input
           type="text"
           name="name"
           placeholder="Enter a toy's name..."
           className="input-text"
+          value={name}
+          onChange={(e)=>setName(e.target.value)}
+          required
         />
         <br />
         <input
@@ -17,6 +54,9 @@ function ToyForm() {
           name="image"
           placeholder="Enter a toy's image URL..."
           className="input-text"
+            value={image}
+          onChange={(e)=>setImage(e.target.value)}
+          required
         />
         <br />
         <input
@@ -24,6 +64,7 @@ function ToyForm() {
           name="submit"
           value="Create New Toy"
           className="submit"
+          
         />
       </form>
     </div>
