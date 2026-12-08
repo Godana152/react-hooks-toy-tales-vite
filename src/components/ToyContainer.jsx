@@ -2,7 +2,7 @@ import React from "react";
 import ToyCard from "./ToyCard";
 import { useState,useEffect } from "react";
 
-function ToyContainer({toys}) {
+function ToyContainer({toys,handleRemove}) {
 
   return (
     <div id="toy-collection">
@@ -10,6 +10,7 @@ function ToyContainer({toys}) {
       <ToyCard 
       key={toy.id}
        toy ={toy}
+       onRemove={handleRemove}
      
       />   
     ))} 

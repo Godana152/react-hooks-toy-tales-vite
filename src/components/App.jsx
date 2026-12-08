@@ -4,7 +4,7 @@ import Header from "./Header";
 import ToyForm from "./ToyForm";
 import ToyContainer from "./ToyContainer";
 
-function App() {
+function App({handleRemove}) {
 
   const [showForm, setShowForm] = useState(false);
     const[toys, setToys] = useState([]);
@@ -28,6 +28,10 @@ function App() {
     setShowForm((showForm) => !showForm);
   }
 
+  function handleRemove(id){
+    setToys((prevToys)=>(prevToys.filter((toy)=>toy.id !== id)))
+  }
+
   return (
     <>
       <Header />
@@ -35,7 +39,7 @@ function App() {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} />
+      <ToyContainer toys={toys} handleRemove={handleRemove} />
     </>
   );
 }
