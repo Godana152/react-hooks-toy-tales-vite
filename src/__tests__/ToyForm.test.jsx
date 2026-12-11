@@ -22,5 +22,8 @@ describe("ToyForm Submission", () => {
 
     const newToy = await findByText(firstToy.name)
     expect(newToy).toBeInTheDocument();
+
+    const postOptions = global.fetch.mock.calls.find(([, options]) => options?.method === "POST")?.[1]
+    expect(JSON.parse(postOptions.body).likes).toBe(0);
   });
 });

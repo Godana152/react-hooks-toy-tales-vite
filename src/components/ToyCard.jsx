@@ -1,6 +1,12 @@
 import React from "react";
+import { useState } from "react";
 
 function ToyCard({toy,onRemove}) {
+   const[likes,setLikes] = useState(toy.likes)
+
+   function handleLike(){
+     setLikes((prevLikes)=>prevLikes + 1)
+   }
 
   function handleDonate(){
     fetch(`http://localhost:3001/toys/${toy.id}`,{ 
@@ -29,8 +35,8 @@ function ToyCard({toy,onRemove}) {
         alt={toy.name}
         className="toy-avatar"
       />
-      <p>{toy.likes} Likes </p>
-      <button className="like-btn">Like {toy.likes}</button>
+      <p>{likes} Likes </p>
+      <button className="like-btn" onClick={handleLike}>Like &lt;3</button>
       <button className="del-btn"  onClick={handleDonate}>Donate to GoodWill</button>
     </div>
   );

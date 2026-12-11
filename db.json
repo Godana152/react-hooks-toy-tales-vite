@@ -25,12 +25,6 @@
       "likes": 4
     },
     {
-      "id": "5",
-      "name": "Rex",
-      "image": "https://static.wikia.nocookie.net/pixar/images/a/a8/Rex_%28Toy_Story%29.png/revision/latest/scale-to-width-down/377?cb=20210221010941",
-      "likes": 1
-    },
-    {
       "id": "6",
       "name": "Bo Peep",
       "image": "http://4.bp.blogspot.com/_OZHbJ8c71OM/Sog43CMFX2I/AAAAAAAADEs/0AKX0XslD4g/s400/bo.png",
@@ -49,14 +43,16 @@
       "likes": -2
     },
     {
-      "id": "df61",
-      "name": "car",
-      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTvFfZHGOEF_SHKTLOzDN580UxiBNQrL_dYFPvmsqoR8hDGxu6or3sl1wHSGlomc4YnK8nM-Yqu4UksXRZQ129bUv1Jq6zuFtMkIiRxUPwxxZdvt_GIOjbLaCJzeUGz&usqp=CAc"
-    },
-    {
       "id": "a895",
       "name": "bunny",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq-X9kXq2Gf2VEkld-v_PhFWyGdbr8dAxOuoPWJpoTfQ&s=10"
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq-X9kXq2Gf2VEkld-v_PhFWyGdbr8dAxOuoPWJpoTfQ&s=10",
+      "likes": 0
+    },
+    {
+      "id": "31a3",
+      "name": "gun",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRupZbHgb9Kl5CT3ErsLcTItFCm8S-GCzzL14wLjhkoqg&s",
+      "likes": 0
     }
   ]
 }

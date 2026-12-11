@@ -4,11 +4,12 @@ import React, { useState } from "react";
 function ToyForm({setToys}) {
   const[name,setName] = useState("")
   const[image,setImage] = useState("")
-  const[likes,setLikes] = useState(0)
+
 
   const newToy ={
     name,
-    image
+    image,
+    likes: 0
   }
 
   function handleSubmit(e){
@@ -32,6 +33,9 @@ function ToyForm({setToys}) {
     .then((newToy)=>{setToys((prevToys)=>[...prevToys,newToy])}
       )
       .catch((err)=>console.log(err))
+
+      // setName("")
+      // setImage("")
       
   }
 
